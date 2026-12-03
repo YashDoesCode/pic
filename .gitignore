@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+helper/.build/
+helper/*.app/
+*.xcuserstate
+xcuserdata/
+.qlty/logs/
+.qlty/tmp/
+node_modules/
