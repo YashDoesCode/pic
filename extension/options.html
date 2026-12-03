@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>pip — Settings</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      }
+      body {
+        max-width: 540px;
+        margin: 40px auto;
+        padding: 0 20px;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+      .subtitle {
+        color: #86868b;
+        margin-top: 0;
+        margin-bottom: 24px;
+      }
+      .card {
+        border: 1px solid rgba(128, 128, 128, 0.25);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      input[type="password"],
+      input[type="number"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        font-size: 14px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      button {
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: none;
+        background: #0a84ff;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .status {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .shortcuts dt {
+        font-weight: 600;
+        margin-top: 8px;
+      }
+      .shortcuts dd {
+        margin: 2px 0 0 0;
+        color: #86868b;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>pip</h1>
+    <p class="subtitle">Native macOS Picture-in-Picture for any browser video.</p>
+
+    <div class="card">
+      <label for="token">Pairing Token</label>
+      <input id="token" type="password" placeholder="Paste token from pip Helper menu bar" autocomplete="off" />
+
+      <label for="skipSeconds" style="margin-top: 14px;">Skip Interval (seconds)</label>
+      <input id="skipSeconds" type="number" min="1" max="120" value="10" />
+
+      <div class="row">
+        <button id="saveBtn" type="button">Save</button>
+        <span id="statusText" class="status">Checking helper...</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Shortcuts</strong>
+      <dl class="shortcuts">
+        <dt>Option + X</dt>
+        <dd>Toggle native PiP for the active or audible playing video (falls back to browser PiP if helper isn't running).</dd>
+        <dt>Ctrl + Option + &larr; / &rarr;</dt>
+        <dd>Seek backward / forward by the configured skip interval while PiP is active.</dd>
+        <dt>Ctrl + Option + Space</dt>
+        <dd>Play / pause while PiP is active.</dd>
+      </dl>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
